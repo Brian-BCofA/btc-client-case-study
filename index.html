@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BariTotalCare — Client Case Study: Live Healthy MD</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #2C3E2D;
+    --navy-deep: #1E2B1F;
+    --teal: #3D8C6C;
+    --teal-light: #4FA882;
+    --teal-muted: #5BAA8A;
+    --gold: #C97B2A;
+    --gold-light: #E8A84C;
+    --cream: #FAFAF7;
+    --warm-white: #F5F4F0;
+    --text-primary: #2C3E2D;
+    --text-secondary: #5A6B5C;
+    --text-light: #8A9A8C;
+    --border: #D8DDD9;
+    --border-light: #E8ECE9;
+    --red-accent: #C0542F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ────────────────────────────────── */
+  .header {
+    background: var(--navy-deep);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-logo {
+    font-family: 'Libre Baskerville', serif;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .header-logo span { color: var(--teal-light); }
+  .header-badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-light);
+    background: rgba(255,255,255,0.08);
+    padding: 6px 16px;
+    border-radius: 4px;
+  }
+
+  /* ── Hero ───────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #3A5A3E 100%);
+    padding: 80px 40px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(61,140,108,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--teal-light);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 40px;
+    line-height: 1.25;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hero h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  /* ── Stat Cards ─────────────────────────────── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 28px 24px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .stat-card .value {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .stat-card .label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.4;
+  }
+
+  /* ── Content ────────────────────────────────── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  .section { margin-bottom: 56px; }
+
+  .section-heading {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .sub-heading {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    margin-top: 28px;
+  }
+
+  p { margin-bottom: 16px; color: var(--text-secondary); }
+
+  ul {
+    margin: 0 0 20px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+  }
+  ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ── Callout / Quote ────────────────────────── */
+  .callout {
+    background: var(--warm-white);
+    border-left: 4px solid var(--gold);
+    padding: 24px 28px;
+    margin: 28px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .callout p {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-primary);
+    margin-bottom: 0;
+  }
+
+  /* ── Tables ─────────────────────────────────── */
+  .table-wrap {
+    margin: 28px 0 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  thead th {
+    background: var(--navy-deep);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  tbody td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--warm-white); }
+  td.highlight {
+    font-weight: 700;
+    color: var(--teal);
+  }
+  td.money {
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* ── Inset Box ──────────────────────────────── */
+  .inset-box {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 24px 0;
+    font-family: 'DM Sans', monospace;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--text-primary);
+  }
+  .inset-box .box-title {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  /* ── Before / After comparison ──────────────── */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 28px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .comparison-col { padding: 0; }
+  .comparison-col .col-header {
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .comparison-col:first-child .col-header {
+    background: #E8E4DF;
+    color: var(--text-primary);
+  }
+  .comparison-col:last-child .col-header {
+    background: var(--teal);
+    color: #fff;
+  }
+  .comparison-col .col-body { padding: 0; }
+  .comparison-row {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .comparison-col:last-child .comparison-row {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* ── Accent bar for emphasis ────────────────── */
+  .accent-block {
+    background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 8px;
+    margin: 32px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .accent-block strong { color: var(--gold-light); }
+
+  /* ── Footer ─────────────────────────────────── */
+  .footer {
+    background: var(--navy-deep);
+    padding: 32px 40px;
+    text-align: center;
+  }
+  .footer-text {
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 0.04em;
+  }
+
+  .footnote {
+    font-size: 13px;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* ── Responsive ─────────────────────────────── */
+  @media (max-width: 700px) {
+    .hero { padding: 50px 24px 40px; }
+    .hero h1 { font-size: 28px; }
+    .hero h2 { font-size: 17px; }
+    .stat-row { grid-template-columns: 1fr; gap: 12px; }
+    .content { padding: 40px 24px 60px; }
+    .section-heading { font-size: 22px; }
+    .comparison { grid-template-columns: 1fr; }
+    .header { padding: 16px 20px; flex-direction: column; gap: 8px; }
+  }
+
+  @media print {
+    .hero { padding: 40px 20px 30px; }
+    .stat-card { border: 1px solid #ccc; }
+    .content { padding: 30px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-logo">Bari<span>Total</span>Care</div>
+  <div class="header-badge">Appendix I &mdash; Program Case Study</div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Client Case Study</div>
+    <h1>From Spreadsheets to Bariatric CRM:<br>How One Bariatric Practice Increased Surgeries by 64% in Two Years</h1>
+    <h2>Live Healthy MD &nbsp;|&nbsp; Multi-Surgeon Bariatric Practice</h2>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="value">45% &rarr; 60%</div>
+      <div class="label">Consult-to-Surgery Conversion</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">238 &rarr; 390</div>
+      <div class="label">Annual Surgeries (2018&ndash;2020)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">$1.5M+</div>
+      <div class="label">Additional Hospital Revenue / Year</div>
+    </div>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+  <!-- The Situation -->
+  <div class="section">
+    <h3 class="section-heading">The Situation: A Familiar Story</h3>
+    <p>If you manage a bariatric program, this will sound familiar.</p>
+    <p>Before 2018, Live Healthy MD managed every aspect of their weight loss surgery pipeline manually. Patient leads were tracked on shared Excel spreadsheets. Follow-up schedules lived in coordinators' heads. When a staff member left, half the program's institutional knowledge walked out the door with them.</p>
+    <p>The clinical care was excellent. The operational infrastructure around it was not.</p>
+
+    <div class="sub-heading">What Was Breaking</div>
+    <ul>
+      <li><strong>Leads fell through the cracks:</strong> New inquiries came in from multiple sources&mdash;phone calls, website forms, physician referrals, seminars&mdash;but there was no centralized system to capture and track them. Some were never contacted.</li>
+      <li><strong>Patients stalled without anyone noticing:</strong> Patients who needed follow-up on insurance requirements, dietary milestones, or appointment scheduling were missed. The team was reactive, responding to problems after they surfaced rather than preventing them.</li>
+      <li><strong>Staff carried the system in their memory:</strong> Coordinators knew which patients needed what, but that knowledge existed nowhere except in their heads. When workload spiked or staff turned over, patients suffered.</li>
+      <li><strong>No visibility into the pipeline:</strong> Leadership could not see how many patients were in the funnel, where they were stalling, or how marketing efforts were translating into surgical cases. Decisions were made by feel, not by data.</li>
+    </ul>
+
+    <div class="callout">
+      <p>&ldquo;Patients who were desperate for help sometimes slipped through the cracks, not getting the follow-up they needed. Staff were constantly reacting to patient needs instead of managing them proactively.&rdquo;</p>
+    </div>
+  </div>
+
+  <!-- The Decision -->
+  <div class="section">
+    <h3 class="section-heading">The Decision: Stop Managing a Business on Spreadsheets</h3>
+    <p>In late 2018, Live Healthy MD made a decision that would reshape their practice: they implemented a CRM system purpose-built for bariatric care. The goal was straightforward&mdash;give the team a single system that could capture every lead, track every patient through the surgical pipeline, automate routine communication, and provide leadership with real-time visibility into program performance.</p>
+    <p>This was not a technology project. It was a business decision. The practice recognized that the bottleneck to growth was not clinical capacity or marketing spend&mdash;it was the operational gap between generating leads and getting patients to surgery.</p>
+
+    <div class="sub-heading">What Changed on Day One</div>
+    <ul>
+      <li><strong>Every lead captured in one place:</strong> Whether a patient came from a Google ad, a physician referral, or a seminar, their information entered one system with source attribution.</li>
+      <li><strong>Automated follow-up replaced manual chasing:</strong> Instead of coordinators remembering who to call, the system generated daily work queues and triggered automated email and SMS outreach at the right moments in the patient journey.</li>
+      <li><strong>Pipeline visibility for leadership:</strong> For the first time, practice leadership could see exactly how many patients were at each stage, where they were stalling, and which marketing channels were producing actual surgical cases.</li>
+      <li><strong>Staff freed from administrative burden:</strong> Coordinators spent less time on data entry and spreadsheet management and more time on meaningful patient engagement.</li>
+    </ul>
+  </div>
+
+  <!-- The Results -->
+  <div class="section">
+    <h3 class="section-heading">The Results: Measurable, Dramatic, and Sustained</h3>
+    <p>The transformation was not gradual. Within the first full year of implementation, Live Healthy MD saw a fundamental shift in program performance, and the gains continued to compound.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Total Leads</th>
+            <th>Attended Consults</th>
+            <th>Surgeries</th>
+            <th>Consult-to-Surgery %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2018</strong></td>
+            <td>973</td>
+            <td>523</td>
+            <td>238</td>
+            <td>45%</td>
+          </tr>
+          <tr>
+            <td><strong>2019</strong></td>
+            <td>1,182</td>
+            <td>604</td>
+            <td>373</td>
+            <td class="highlight">62%</td>
+          </tr>
+          <tr>
+            <td><strong>2020</strong></td>
+            <td>1,300</td>
+            <td>650</td>
+            <td>390</td>
+            <td class="highlight">60%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-heading">What These Numbers Tell You</div>
+    <p>The conversion rate jumped from 45% to 60% in the first year and held. This is the most important number in the table. It means that with the exact same number of consults, the practice converted 15 percentage points more into completed surgeries&mdash;not by changing clinical protocols, not by hiring more staff, but by ensuring that qualified patients didn't fall out of the pipeline.</p>
+    <p>Surgical volume increased 64% in two years (238 to 390). Part of this growth came from improved conversion. Part came from the practice's parallel investment in lead generation through BariLead. The two levers&mdash;more leads in the top of the funnel and better conversion through the middle&mdash;compounded to produce dramatic volume growth.</p>
+    <p>Online and offline leads both converted at high rates. In 2020, online leads converted at 63% and offline leads at 58%. This tells you the system works regardless of how patients enter your pipeline. It's not channel-dependent.</p>
+
+    <div class="sub-heading">2020 Performance by Lead Source</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lead Source</th>
+            <th>Total Leads</th>
+            <th>Attended Consults</th>
+            <th>Surgeries</th>
+            <th>Consult-to-Surgery %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Offline</td>
+            <td>714</td>
+            <td>390</td>
+            <td>226</td>
+            <td class="highlight">58%</td>
+          </tr>
+          <tr>
+            <td>Online</td>
+            <td>586</td>
+            <td>260</td>
+            <td>164</td>
+            <td class="highlight">63%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Financial Impact -->
+  <div class="section">
+    <h3 class="section-heading">The Financial Impact: What This Means in Dollars</h3>
+    <p>Improved conversion translates directly to revenue. Here is what a 15-percentage-point conversion improvement looks like for a program seeing just 15 new consults per month.</p>
+
+    <div class="inset-box">
+      <div class="box-title">Conversion Improvement Example (A)</div>
+      45% conversion (before): &nbsp;15 cons/mon &times; 45% = 6.75 surgeries/month = 81/yr<br>
+      60% conversion (after): &nbsp;&nbsp;15 cons/mon &times; 60% = 9 surgeries/month = 108/yr<br><br>
+      <strong>Net gain: 27 additional surgeries/yr, from the exact same consult volume.</strong>
+    </div>
+
+    <div class="inset-box">
+      <div class="box-title">Case Study Improvement (B)</div>
+      45% conversion (before): &nbsp;523 cons/yr &times; 45% = 235 surgeries/yr<br>
+      60% conversion (after): &nbsp;&nbsp;650 cons/yr &times; 60% = 390 surgeries/yr<br><br>
+      <strong>Net gain: 155 additional surgeries/yr due to increased leads and enhanced conversion.</strong>
+    </div>
+
+    <div class="sub-heading">Revenue Impact</div>
+    <p>Those 27 additional surgeries generate significant revenue at both the practice and hospital level&mdash;without any increase in marketing spend.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Beneficiary</th>
+            <th>Additional Surgeries/Year</th>
+            <th>Revenue per Surgery</th>
+            <th>Additional Revenue/Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Surgeon / Practice (A)</td>
+            <td>27</td>
+            <td>~$1,900</td>
+            <td class="money">~$51,000</td>
+          </tr>
+          <tr>
+            <td>Hospital / Facility (A)</td>
+            <td>27</td>
+            <td>~$10,000</td>
+            <td class="money">~$405,000</td>
+          </tr>
+          <tr>
+            <td>Surgeon / Practice (B)</td>
+            <td>152</td>
+            <td>~$1,900</td>
+            <td class="money">~$289,000</td>
+          </tr>
+          <tr>
+            <td>Hospital / Facility (B)</td>
+            <td>152</td>
+            <td>~$10,000</td>
+            <td class="money">~$1,520,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Practice revenue is based on Medicare average provider reimbursement (procedure CPT + EGD + Level V consult). Hospital facility revenue is estimated conservatively at approximately 8&times; the provider rate, though actual figures are often higher depending on payer contracts and DRG rates.</p>
+  </div>
+
+  <!-- Scale -->
+  <div class="section">
+    <h3 class="section-heading">Scale This to Your Program</h3>
+    <p>Regardless of consult volume, conversion improvement applies at any scale. If your program sees 30 consults per month instead of 15, the impact doubles. If your payer mix is stronger than the Medicare baseline used above, the revenue per case is higher.</p>
+  </div>
+
+  <!-- GLP-1 -->
+  <div class="section">
+    <h3 class="section-heading">Why This Matters Now: The GLP-1 Factor</h3>
+    <p>When Live Healthy MD made this transformation in 2018, GLP-1 medications like Ozempic and Wegovy had not yet reshaped the weight loss landscape. Today, the case for integrated pipeline management is even stronger.</p>
+
+    <ul>
+      <li><strong>More patients are entering the weight loss ecosystem:</strong> GLP-1 medications have dramatically increased public awareness of and interest in medical and surgical weight loss. Programs that can capture and manage this larger patient pool will grow. Programs that cannot will lose these patients to competitors.</li>
+      <li><strong>Medical and surgical pathways must be managed together:</strong> Patients who start on GLP-1 medications and plateau or experience side effects represent a growing surgical referral pool. A system that tracks both pathways in one place, and supports seamless transitions between them, is no longer optional. It's a competitive necessity.</li>
+      <li><strong>The volume opportunity is larger than ever:</strong> Live Healthy MD's results were achieved before the GLP-1 wave. A program implementing the same infrastructure today, with a larger and more motivated patient population entering the funnel, should expect even greater impact.</li>
+    </ul>
+  </div>
+
+  <!-- What They Got Right -->
+  <div class="section">
+    <h3 class="section-heading">What Live Healthy MD Got Right</h3>
+    <p>This case study is about a practice that identified its bottleneck, and fixed it. The marketing was generating leads. What was missing was the operational infrastructure to convert those leads into completed surgeries.</p>
+
+    <div class="comparison">
+      <div class="comparison-col">
+        <div class="col-header">Before (2018)</div>
+        <div class="col-body">
+          <div class="comparison-row">Spreadsheets and manual tracking</div>
+          <div class="comparison-row">45% consult-to-surgery conversion</div>
+          <div class="comparison-row">238 surgeries per year</div>
+          <div class="comparison-row">No visibility into pipeline health</div>
+          <div class="comparison-row">Staff burned out by manual follow-up</div>
+          <div class="comparison-row">No way to measure marketing ROI</div>
+        </div>
+      </div>
+      <div class="comparison-col">
+        <div class="col-header">After (2020)</div>
+        <div class="col-body">
+          <div class="comparison-row">Centralized CRM with automated workflows</div>
+          <div class="comparison-row">60% consult-to-surgery conversion</div>
+          <div class="comparison-row">390 surgeries per year</div>
+          <div class="comparison-row">Real-time dashboards and lead source attribution</div>
+          <div class="comparison-row">Automated outreach with task-driven work queues</div>
+          <div class="comparison-row">Closed-loop tracking from lead source to surgery</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accent-block">
+      Prepared by <strong>Bariatric Centers of America</strong><br>
+      <span style="opacity:0.7;">CONFIDENTIAL &mdash; For Value Analysis Committee Review Only &nbsp;|&nbsp; BariTotalCare by Bariatric Centers of America</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="footer-text">CONFIDENTIAL &mdash; For Value Analysis Committee Review Only &nbsp;&bull;&nbsp; BariTotalCare by Bariatric Centers of America</div>
+</div>
+
+</body>
+</html>
